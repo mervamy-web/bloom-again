@@ -21,7 +21,16 @@ const verses=[
 ['1 Corinthiens 5:7','Le passage appelle à se débarrasser du vieux levain pour vivre avec sincérité et vérité.','Renouveler ses habitudes et rechercher une vie cohérente.'],
 ['Proverbes 10:17','Celui qui accueille l’instruction avance sur un chemin de vie.','Accepter les conseils, apprendre et progresser.']
 ];
-function streak(){let n=0,d=today();while(data.days[d]==='done'){n++;d=shift(d,-1)}return n}
+function streak(){
+  const t=today();
+  let d=data.days[t]==='done'?t:shift(t,-1);
+  let n=0;
+  while(data.days[d]==='done'){
+    n++;
+    d=shift(d,-1);
+  }
+  return n;
+}
 function renderStats(){let s=streak(),target=milestones.find(x=>x>s)||365,prev=[0,...milestones].filter(x=>x<=s).pop()||0,p=Math.min(100,Math.round((s-prev)/(target-prev)*100));$('streak').textContent=s;$('total').textContent=Object.values(data.days).filter(x=>x==='done').length;$('current').textContent=s;$('target').textContent=target;$('nextlabel').textContent=s>=365?'Objectif accompli !':'Objectif : '+target+' jours';$('bar').style.width=p+'%';$('percent').textContent=p+'%';$('encourage').textContent=words[s]||(s===0?'Ton histoire commence aujourd’hui. Un pas à la fois ! 💗':s+' jour(s) de persévérance. Chaque journée compte.')}
 function renderCalendar(){const y=view.getFullYear(),m=view.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();$('month').textContent=new Intl.DateTimeFormat('fr-FR',{month:'long',year:'numeric'}).format(view);let html='';for(let i=0;i<first;i++)html+='<span></span>';for(let n=1;n<=days;n++){let d=`${y}-${String(m+1).padStart(2,'0')}-${String(n).padStart(2,'0')}`,v=data.days[d];html+=`<button class="day ${v==='done'?'done':v==='missed'?'missed':''} ${d===today()?'today':''}" data-date="${d}" ${d>today()?'disabled':''}><span>${n}</span><span>${v==='done'?'♥':v==='missed'?'↻':''}</span></button>`}$('calendar').innerHTML=html;document.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{selected=b.dataset.date;renderCalendar();renderSelected()});renderSelected()}
 function renderSelected(){$('selecteddate').textContent=new Intl.DateTimeFormat('fr-FR',{dateStyle:'full'}).format(new Date(selected+'T12:00:00'));$('daymessage').textContent=data.days[selected]==='done'?'🌸 Journée validée ! Bravo pour cet engagement.':data.days[selected]==='missed'?'💗 Journée marquée avec un écart. Tu peux reprendre ton chemin.':'Cette journée n’a pas encore été renseignée.'}
