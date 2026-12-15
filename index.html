@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5dce8">
+<meta name="description" content="Bloom Again : agenda doux de progression personnelle et spirituelle.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Bloom Again 🌷</title>
+<style>
+:root{color-scheme:light;--bg:#fff8fb;--card:#fff;--ink:#493847;--muted:#907c8a;--pink:#d982aa;--pale:#fceaf2;--line:#f0dce6;--green:#e2f3e8;--greenink:#386b4a;--red:#fff0f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:680px;margin:auto;padding:16px 14px 36px}
+.hero{padding:20px;border-radius:22px;background:linear-gradient(125deg,#fce5ef,#f0eafa);margin-bottom:13px}
+.kicker{font-size:11px;letter-spacing:2px;color:#9e6682;font-weight:800}.hero h1{font-size:29px;margin:5px 0;color:#824c70}.hero p{margin:0;color:#946b83;font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin:10px 0}
+.stat{text-align:center}.stat .emoji{font-size:25px}.big{font-size:30px;font-weight:800}.muted{color:var(--muted);font-size:12px}
+h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:0 0 7px}
+.progress{height:9px;border-radius:20px;background:#f4eaf0;overflow:hidden;margin:9px 0}.progress>div{height:100%;background:linear-gradient(90deg,#d982aa,#ad9add);width:0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:13px;background:#f4eaf0;margin:15px 0}
+.tab{border:0;background:transparent;padding:10px 3px;border-radius:10px;font-size:12px;color:#907c8a;font-weight:700}.tab.active{background:#fff;color:#a44d75}
+button,select,input,textarea{font:inherit}button{cursor:pointer}.btn{border:0;border-radius:12px;padding:10px 13px;font-size:13px;font-weight:700}.primary{background:var(--pink);color:white}.secondary{background:#f8eff4;color:#754d65;border:1px solid var(--line)}
+.row{display:flex;gap:8px;align-items:center}.between{justify-content:space-between}.grow{flex:1}
+input[type=time],select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink)}
+textarea{resize:vertical}.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.week{font-size:11px;color:var(--muted);margin:14px 0 6px}
+.day{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:12px;color:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;padding:0}
+.day.done{background:var(--green);border-color:#9ac8a7;color:var(--greenink)}.day.missed{background:var(--red);border-color:#e9b5b5;color:#a34c4c}.day.today{outline:2px solid var(--pink);outline-offset:1px}
+.day:disabled{opacity:.35}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:12px}
+.hidden{display:none!important}.task{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:14px}.task input{accent-color:var(--pink);width:18px;height:18px}
+.verse{border-left:3px solid #d995b8;background:#faf5f8;padding:11px;border-radius:0 11px 11px 0;font-size:13px;line-height:1.5;margin:8px 0}
+.quote{font-size:18px;color:#b56b91;text-align:center;line-height:1.5;padding:12px 0}
+.badge{font-size:11px;color:#9b587b;background:#fceaf2;border-radius:30px;padding:5px 9px}
+small{color:var(--muted)}.notice{background:#fff7e9;border:1px solid #f1dfb8;padding:11px;border-radius:12px;font-size:12px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0}
+@media(min-width:560px){main{padding-top:24px}.day{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><div class="kicker">MON PETIT JARDIN SECRET 🌱</div><h1>Bloom Again 🌷</h1><p>Chaque jour est une nouvelle occasion de grandir.</p><div style="margin-top:13px"><span class="badge">♡ Mon parcours</span> <span class="badge">✧ Foi & discipline</span></div></header>
+<div class="grid2">
+ <section class="panel stat"><div class="emoji">🔥</div><div class="big" id="streak">0</div><div class="muted">Jours consécutifs</div></section>
+ <section class="panel stat"><div class="emoji">🌼</div><div class="big" id="total">0</div><div class="muted">Jours validés au total</div></section>
+</div>
+<section class="panel"><div class="row between"><h2>🌸 Mon prochain palier</h2><span class="muted" id="nextlabel">Objectif : 3 jours</span></div><div class="row between" style="align-items:end"><strong class="big" id="current">0</strong><span class="muted"><span id="target">3</span> jours · <span id="percent">0%</span></span></div><div class="progress"><div id="bar"></div></div><div class="muted" id="encourage">Ton histoire commence aujourd'hui. Un pas à la fois ! 💗</div></section>
+<section class="panel">
+ <div class="calendar-head"><h2>📅 Mon agenda</h2><div class="row"><button class="btn secondary" id="prev">‹</button><strong id="month" style="font-size:12px"></strong><button class="btn secondary" id="next">›</button></div></div>
+ <div class="week"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="days" id="calendar"></div>
+ <div class="legend"><span>💚 Jour validé</span><span>🌷 Aujourd'hui</span><span>↻ Écart renseigné</span></div>
+ <div style="background:#faf5f8;border-radius:13px;padding:12px;margin-top:13px"><strong id="selecteddate" style="font-size:13px">Aujourd'hui</strong><p class="muted">Comment s'est passée cette journée ?</p><div class="row"><button class="btn primary grow" id="validate">✓ Sans écart</button><button class="btn secondary grow" id="lapse">↻ J'ai eu un écart</button></div><div class="muted" id="daymessage" style="margin-top:9px"></div></div>
+</section>
+<nav class="tabs"><button class="tab active" data-tab="actions">🌱 Actions</button><button class="tab" data-tab="bible">📖 Bible</button><button class="tab" data-tab="quotes">💌 Citations</button><button class="tab" data-tab="settings">⚙️ Réglages</button></nav>
+<section id="actions">
+ <div class="panel"><h2>🌻 Mon rituel quotidien</h2><p class="muted">De petites actions pour mieux gérer les envies et renforcer ta discipline.</p>
+ <div id="tasks">
+  <label class="task"><input type="checkbox"> Prier et lire un passage biblique 🙏</label>
+  <label class="task"><input type="checkbox"> Éviter les contenus déclencheurs 📵</label>
+  <label class="task"><input type="checkbox"> Faire une activité physique ou marcher 🌳</label>
+  <label class="task"><input type="checkbox"> Occuper mon temps avec une activité utile 🎨</label>
+  <label class="task"><input type="checkbox"> Faire le bilan de ma journée 🌙</label>
+ </div><div class="muted" id="taskcount">0/5 actions accomplies</div></div>
+ <div class="panel"><h2>🧸 Quand une envie apparaît...</h2><div class="grid2"><div class="notice">🙏 Prendre un moment pour prier</div><div class="notice">🚶 Changer d'environnement</div><div class="notice">💧 Boire de l'eau et respirer</div><div class="notice">📚 Lire ou s'occuper l'esprit</div><div class="notice">📵 Éloigner son téléphone</div><div class="notice">💬 Écrire ce que je ressens</div></div></div>
+ <div class="panel"><h2>📝 Mon journal personnel</h2><p class="muted">Mes émotions, mes déclencheurs, mes victoires et mes progrès.</p><textarea id="journal" rows="4" placeholder="Aujourd'hui, je me sens..."></textarea><button class="btn primary" id="savejournal" style="width:100%;margin-top:8px">Enregistrer mon bilan</button><div class="muted" id="journalsaved" style="margin-top:7px"></div></div>
+</section>
+<section id="bible" class="hidden">
+ <div class="panel"><h2>📖 Ma bibliothèque biblique</h2><p class="muted">Reformulations du sens des passages, et non citations littérales d'une traduction. Pour le texte exact, consulte ta Bible.</p><div class="row"><button class="btn primary grow" id="readall">▶ Écouter tout</button><button class="btn secondary" id="stop">■ Arrêter</button></div></div><div id="verses"></div>
+</section>
+<section id="quotes" class="hidden">
+ <div class="panel"><div class="quote" id="quote">« La discipline que tu construis aujourd'hui devient la force de demain. »</div><button class="btn primary" id="newquote" style="width:100%">Nouvelle inspiration ✨</button><button class="btn secondary" id="speakquote" style="width:100%;margin-top:7px">🔊 Écouter</button></div>
+ <div class="panel"><h2>🏆 Mes paliers de progression</h2><div id="milestones"></div></div>
+</section>
+<section id="settings" class="hidden">
+ <div class="panel"><h2>⏰ Mon rappel quotidien</h2><p class="muted">Choisis un moment pour faire ton bilan et renouveler ton engagement.</p><label class="muted">Heure du rappel</label><input id="remindtime" type="time" value="21:00"><label class="task"><input type="checkbox" id="remindtoggle"> Activer les notifications</label><button class="btn primary" id="enableNotifications" style="width:100%">Autoriser les notifications</button><p class="muted" id="reminderstatus">Les rappels locaux sont vérifiés lorsque l'application est ouverte. Les notifications garanties lorsque l'application est fermée nécessitent un service push hébergé.</p></div>
+ <div class="panel"><h2>🎯 Mon objectif personnel</h2><select id="goal"><option value="20">20 jours</option><option value="30">30 jours</option><option value="60">60 jours</option><option value="90">90 jours</option></select></div>
+ <div class="panel"><h2>🌷 Mon engagement</h2><p style="font-size:13px;line-height:1.6">Je choisis de progresser avec patience, sincérité et persévérance. Je ne me définis pas par mes difficultés. Je peux toujours apprendre et recommencer.</p></div>
+ <div class="panel"><h2>🛡️ Mes données</h2><p class="muted">Les informations sont conservées sur cet appareil dans le navigateur. Exporte régulièrement une sauvegarde.</p><button class="btn secondary" id="export" style="width:100%">Exporter mon journal</button><label class="btn secondary" style="display:block;text-align:center;margin-top:8px">Importer une sauvegarde<input id="importfile" type="file" accept="application/json" hidden></label><button class="btn secondary" id="reset" style="width:100%;margin-top:8px">Réinitialiser mon parcours</button></div>
+</section>
+<footer>Un jour à la fois, une victoire à la fois. 🌸</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
